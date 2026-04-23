@@ -1,79 +1,102 @@
-//Bank management System
 import java.util.*;
-class BankAccount{
+
+// 🔹 Abstraction
+abstract class Bank {
+    abstract void deposit(double amount);
+    abstract void withdraw(double amount);
+    abstract void checkBalance();
+}
+
+// 🔹 Inheritance + Encapsulation
+class BankAccount extends Bank {
     private String name;
     private int accNo;
     private double balance;
-    
+
     BankAccount(String name, int accNo){
         this.name = name;
         this.accNo = accNo;
         this.balance = 0;
-        
     }
-    void deposite(double amount){
-        if(amount>0){
-            balance+=amount;
-            System.out.println("Deposited:"+amount);
-        }else{
-            System.out.print("Invalid amount");
+
+    // 🔹 Polymorphism (Overriding)
+    @Override
+    void deposit(double amount){
+        if(amount > 0){
+            balance += amount;
+            System.out.println("Deposited: " + amount);
+        } else {
+            System.out.println("Invalid amount");
         }
     }
+
+    @Override
     void withdraw(double amount){
         if(amount > balance){
-            System.out.print("Insufficient balance");
-        }else if(amount<=0){
-            System.out.print("Invalid Amount");
-        }else{
-            balance = balance-amount;
-            System.out.print("withdrawn:"+amount);
+            System.out.println("Insufficient balance");
+        } else if(amount <= 0){
+            System.out.println("Invalid amount");
+        } else {
+            balance -= amount;
+            System.out.println("Withdrawn: " + amount);
         }
     }
-    void checkBalance(){
-        System.out.println("Balance:"+balance);
-    }
 
+    @Override
+    void checkBalance(){
+        System.out.println("Balance: " + balance);
+    }
 }
 
-public class Main{
+// 🔹 Main class
+public class Main {
     public static void main(String[] args){
+
         Scanner sc = new Scanner(System.in);
-        System.out.println("Enter name:");
+
+        System.out.print("Enter name: ");
         String name = sc.nextLine();
-        System.out.println("Enter account number:");
+
+        System.out.print("Enter account number: ");
         int accNo = sc.nextInt();
-        BankAccount user = new BankAccount(name,accNo);
+
+        // 🔥 Polymorphism
+        Bank user = new BankAccount(name, accNo);
+
         int choice;
+
         do{
-            System.out.println("1. Deposit");
-            System.out.println("2. withdraw");
-            System.out.println("3. check Balance");
+            System.out.println("\n1. Deposit");
+            System.out.println("2. Withdraw");
+            System.out.println("3. Check Balance");
             System.out.println("4. Exit");
-            
-            System.out.println("Enter choice:");
+
+            System.out.print("Enter choice: ");
             choice = sc.nextInt();
+
             switch(choice){
                 case 1:
-                    System.out.print("Enter amount to Deposit:");
-                    double d = sc.nextDouble();
-                    user.deposite(d);
+                    System.out.print("Enter amount: ");
+                    user.deposit(sc.nextDouble());
                     break;
+
                 case 2:
-                    System.out.println("Enter amount to withdraw:");
-                    double w = sc.nextDouble();
-                    user.withdraw(w);
+                    System.out.print("Enter amount: ");
+                    user.withdraw(sc.nextDouble());
                     break;
+
                 case 3:
                     user.checkBalance();
                     break;
+
                 case 4:
-                    System.out.print("Thank you");
+                    System.out.println("Thank you");
                     break;
+
                 default:
                     System.out.println("Invalid choice");
-                    
-                    
             }
-        }while(choice!=4);
+
+        } while(choice != 4);
     }
 }
